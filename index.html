@@ -4,337 +4,416 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Conecta CEEMTI</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-    <h1>🎓 CONECTA CEEMTI</h1>
-    <nav>
-        <button type="button" class="nav-link ativo" data-aba="inicio" onclick="abrirAba('inicio')">Início</button>
-        <button type="button" class="nav-link" data-aba="acesso" id="linkAcesso" onclick="abrirAba('acesso')">Entrar</button>
-        <button type="button" class="nav-link" data-aba="mural" onclick="abrirAba('mural')">Mural</button>
-        <button type="button" class="nav-link" data-aba="assistente" onclick="abrirAba('assistente')">Assistente</button>
-        <button type="button" class="nav-link" data-aba="problemas" onclick="abrirAba('problemas')">Problemas</button>
-        <button type="button" class="nav-link" data-aba="denuncias" onclick="abrirAba('denuncias')">Denúncias</button>
-        <button type="button" class="nav-link" data-aba="painel" id="linkPainel" onclick="abrirAba('painel')" hidden>Meu painel</button>
-    </nav>
+<header class="topo">
+    <div class="logo">🎓 CONECTA CEEMTI</div>
+ <nav class="menu">
+    <button type="button" class="nav-btn ativo" data-tela="inicio">Início</button>
+    <button type="button" class="nav-btn" data-tela="entrar" id="btnMenuEntrar">Entrar</button>
+    <button type="button" class="nav-btn" data-tela="mural" data-area-restrita hidden>Mural</button>
+    <button type="button" class="nav-btn" data-tela="horarios" data-area-restrita hidden>Horários</button>
+    <button type="button" class="nav-btn" data-tela="problemas" data-area-restrita hidden>Problemas</button>
+    <button type="button" class="nav-btn" data-tela="denuncias" data-area-restrita hidden>Denúncias</button>
+    <button type="button" class="nav-btn" data-tela="painel" id="btnMenuPainel" hidden>Meu painel</button>
+</nav>
 </header>
 
-<div class="barra-usuario" id="barraUsuario" hidden>
-    <span id="textoUsuario"></span>
-    <button type="button" class="btn sair" onclick="sair()">Sair</button>
+<div class="faixa-logado" id="faixaLogado" hidden>
+    <span id="infoUsuarioLogado"></span>
+    <button type="button" class="btn-sair" id="btnSair">Sair</button>
 </div>
 
 <section class="banner">
-    <div class="banner-caixa">
-        <span>PORTAL OFICIAL DA COMUNIDADE ESCOLAR</span>
-        <h2>Bem-vindo ao Conecta CEEMTI!</h2>
+    <div class="banner-box">
+        <span class="subtitulo-banner">PORTAL OFICIAL DA COMUNIDADE ESCOLAR</span>
+        <h1>Bem-vindo ao Conecta CEEMTI</h1>
         <p>Uma escola conectada, uma comunidade mais informada.</p>
-        <button type="button" class="btn" id="btnBanner" onclick="abrirAba('acesso')">Acessar minha conta</button>
+        <button type="button" class="btn-roxo" id="btnBannerAcao">Acessar minha conta</button>
     </div>
 </section>
 
-<main class="container">
+<main class="conteudo">
 
-<section id="inicio" class="aba">
-    <h2>Conectando nossa escola</h2>
-    <p>Acesse informações, acompanhe atividades e fique por dentro das novidades do CEEMTI.</p>
+<section id="tela-inicio" class="tela">
+    <h2 class="titulo-secao">Conectando nossa escola</h2>
+    <p class="texto-apoio">Acesse informações, acompanhe atividades e fique por dentro das novidades do CEEMTI.</p>
 
-    <div class="grid-3">
-        <div class="card card-flex">
-            <div>
-                <h3>📚 Vida escolar</h3>
-                <p>Consulte trabalhos, provas e horários.</p>
-            </div>
-            <button type="button" class="btn" id="btnVidaEscolar" onclick="abrirAba('acesso')">Acessar</button>
-        </div>
-        <div class="card card-flex">
-            <div>
-                <h3>🍽️ Cardápio</h3>
-                <p>Confira as informações da alimentação escolar.</p>
-            </div>
-            <button type="button" class="btn" onclick="filtrarMural('Cardápio')">Consultar</button>
-        </div>
-        <div class="card card-flex">
-            <div>
-                <h3>📢 Comunicados</h3>
-                <p>Fique por dentro dos avisos da escola.</p>
-            </div>
-            <button type="button" class="btn" onclick="filtrarMural('Avisos')">Ver avisos</button>
-        </div>
+    <div class="card" id="avisoInicioVisitante">
+        <h3>Bem-vindo ao Conecta CEEMTI!</h3>
+        <p>Entre na sua conta para consultar horários, cardápio, comunicados e outras informações escolares.</p>
+        <button type="button" class="btn-roxo" data-ir="entrar">Acessar minha conta</button>
     </div>
 
-    <h2>Últimas publicações</h2>
-    <div id="ultimasPublicacoes" class="grid-3"></div>
-</section>
+    <div id="conteudoInicioLogado" hidden>
+        <div class="cards-3">
+            <div class="card">
+                <div>
+                    <h3>📚 Vida escolar</h3>
+                    <p>Consulte trabalhos, provas e horários.</p>
+                </div>
+                <button type="button" class="btn-roxo" data-ir="horarios">Ver horários</button>
+            </div>
 
-<section id="acesso" class="aba" hidden>
-    <h2>Acesso à comunidade escolar</h2>
-
-    <div class="grid-2">
-        <div class="card">
-            <h3>Entrar na minha conta</h3>
-            <form onsubmit="fazerLogin(event)">
-                <label for="loginUsuario">E-mail</label>
-                <input type="email" id="loginUsuario" required>
-                <label for="loginSenha">Senha</label>
-                <input type="password" id="loginSenha" required>
-                <button type="submit" class="btn">Entrar</button>
-            </form>
-        </div>
-
-        <div class="card">
-            <h3>Criar conta de aluno</h3>
-            <form onsubmit="criarConta(event)">
-                <label for="cadNome">Nome completo</label>
-                <input type="text" id="cadNome" required>
-
-                <label for="cadUsuario">E-mail</label>
-                <input type="email" id="cadUsuario" required>
-
-                <label for="cadTurma">Turma</label>
-                <select id="cadTurma" required>
-                    <option value="">Selecione sua turma</option>
-                    <option>1º ANC 01</option>
-                    <option>1º ANC 02</option>
-                    <option>2º ANC 01</option>
-                    <option>2º ANC 02</option>
-                    <option>3º ANC 01</option>
-                    <option>1º IPI 01</option>
-                    <option>1º IPI 02</option>
-                    <option>2º IPI 01</option>
-                    <option>2º IPI 02</option>
-                    <option>3º IPI 01</option>
-                    <option>3º IPI 02</option>
-                    <option>2º MSI</option>
-                    <option>3º MSI</option>
-                    <option>1º RDC</option>
-                    <option>2º MCN</option>
-                    <option>3º ESP</option>
-                </select>
-
-                <label for="cadSenha">Senha (mínimo 6 caracteres)</label>
-                <input type="password" id="cadSenha" minlength="6" required>
-
-                <button type="submit" class="btn">Criar minha conta</button>
-            </form>
-        </div>
-    </div>
-</section>
-
-<section id="painel" class="aba" hidden>
-    <h2 id="tituloPainel">Meu painel</h2>
-    <p id="boasVindas"></p>
-
-    <div id="painelAluno" hidden>
-        <div class="grid-3">
-            <div class="card card-flex">
+            <div class="card">
                 <div>
                     <h3>🍽️ Cardápio</h3>
-                    <p>Veja as informações da alimentação escolar.</p>
+                    <p>Confira as informações da alimentação escolar.</p>
                 </div>
-                <button type="button" class="btn" onclick="filtrarMural('Cardápio')">Abrir</button>
+                <button type="button" class="btn-roxo" data-filtro="Cardápio">Consultar</button>
             </div>
-            <div class="card card-flex">
+
+            <div class="card">
                 <div>
-                    <h3>🕒 Horários</h3>
-                    <p>Consulte os horários publicados.</p>
+                    <h3>📢 Comunicados</h3>
+                    <p>Fique por dentro dos avisos da escola.</p>
                 </div>
-                <button type="button" class="btn" onclick="filtrarMural('Horário')">Abrir</button>
-            </div>
-            <div class="card card-flex">
-                <div>
-                    <h3>📝 Trabalhos e provas</h3>
-                    <p>Não perca suas atividades.</p>
-                </div>
-                <button type="button" class="btn" onclick="filtrarMural('Trabalho')">Abrir</button>
+                <button type="button" class="btn-roxo" data-filtro="Avisos">Ver avisos</button>
             </div>
         </div>
-        <h3>Informações recentes</h3>
-        <div id="resumoAluno" class="grid-2"></div>
+
+        <h2 class="titulo-secao">Últimas publicações</h2>
+        <div id="gridUltimas" class="cards-3"></div>
+    </div>
+</section>
+
+    <section id="tela-horarios" class="tela" hidden>
+        <h2 class="titulo-secao">Horário Oficial das Turmas</h2>
+        <div class="card espaco-baixo">
+            <div class="barra-turma-horario">
+                <div>
+                    <label for="selectTurmaHorario">Selecione a turma:</label>
+                    <select id="selectTurmaHorario">
+                        <option value="1º ANC 01">1º I01-EMI ANC (1º ANC 01)</option>
+                        <option value="1º ANC 02">1º I02-EMI ANC (1º ANC 02)</option>
+                        <option value="1º IPI 01">1º I01-EMI IPI (1º IPI 01)</option>
+                        <option value="1º IPI 02">1º I02-EMI IPI (1º IPI 02)</option>
+                        <option value="1º RDC">1º I01-EMI RDC (1º RDC)</option>
+                        <option value="2º MCN">2º I01-EM MCN (2º MCN)</option>
+                        <option value="2º ANC 01">2º I01-EMI ANC (2º ANC 01)</option>
+                        <option value="2º ANC 02">2º I02-EMI ANC (2º ANC 02)</option>
+                        <option value="2º IPI 01">2º I01-EMI IPI (2º IPI 01)</option>
+                        <option value="2º IPI 02">2º I02-EMI IPI (2º IPI 02)</option>
+                        <option value="2º MSI">2º I01-EMI MSI (2º MSI)</option>
+                        <option value="3º ESP">3º I01-EM ESP (3º ESP)</option>
+                        <option value="3º ANC 01">3º I01-EMI ANC (3º ANC 01)</option>
+                        <option value="3º IPI 01">3º I01-EMI IPI (3º IPI 01)</option>
+                        <option value="3º IPI 02">3º I02-EMI IPI (3º IPI 02)</option>
+                        <option value="3º MSI">3º I01-EMI MSI (3º MSI)</option>
+                    </select>
+                </div>
+                <div class="filtros-dia" id="filtrosDia">
+                    <button type="button" class="chip ativo" data-dia="segunda">Segunda</button>
+                    <button type="button" class="chip" data-dia="terca">Terça</button>
+                    <button type="button" class="chip" data-dia="quarta">Quarta</button>
+                    <button type="button" class="chip" data-dia="quinta">Quinta</button>
+                    <button type="button" class="chip" data-dia="sexta">Sexta</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="gradeHorarioTurma"></div>
+    </section>
+
+   <section id="tela-entrar" class="tela" hidden>
+    <h2 class="titulo-secao">Acesso à comunidade escolar</h2>
+
+    <div id="escolhaTipoAcesso" class="cards-3">
+        <div class="card">
+            <h3>🎓 Aluno</h3>
+            <p>Acesse horários, cardápio, trabalhos e comunicados.</p>
+            <button type="button" class="btn-roxo" data-escolher-tipo="aluno">Continuar como aluno</button>
+        </div>
+
+        <div class="card">
+            <h3>📚 Professor</h3>
+            <p>Acesse seu painel e publique informações para as turmas.</p>
+            <button type="button" class="btn-roxo" data-escolher-tipo="professor">Continuar como professor</button>
+        </div>
+
+        <div class="card">
+            <h3>🔐 Direção</h3>
+            <p>Acesso administrativo da gestão escolar.</p>
+            <button type="button" class="btn-roxo" data-escolher-tipo="diretor">Acessar direção</button>
+        </div>
     </div>
 
-    <div id="painelProfessor" hidden>
+    <div id="blocoLogin" class="card" hidden>
+        <h3 id="tituloTipoAcesso">Entrar</h3>
+
+        <form id="formLogin" class="formulario">
+            <label for="loginEmail">E-mail</label>
+            <input type="email" id="loginEmail" placeholder="Digite seu e-mail" required>
+
+            <label for="loginSenha">Senha</label>
+            <input type="password" id="loginSenha" placeholder="Digite sua senha" required>
+
+            <button type="submit" class="btn-roxo">Entrar</button>
+            <button type="button" class="btn-mini" id="btnVoltarTipo">Voltar</button>
+        </form>
+
+        <div id="opcaoCadastroAluno" hidden>
+            <p class="texto-apoio">Ainda não tem uma conta?</p>
+            <button type="button" class="btn-roxo" id="btnMostrarCadastro">Criar conta de aluno</button>
+        </div>
+    </div>
+
+    <div id="blocoCadastroAluno" class="card" hidden>
+        <h3>Criar conta de aluno</h3>
+
+        <form id="formCadastro" class="formulario">
+            <label for="cadNome">Nome completo</label>
+            <input type="text" id="cadNome" required>
+
+            <label for="cadEmail">E-mail escolar</label>
+            <input type="email" id="cadEmail" placeholder="seunome@aluno.edu.es.gov.br" required>
+
+            <label for="cadTurma">Turma</label>
+            <select id="cadTurma" required>
+                <option value="">Selecione sua turma</option>
+                <option>1º ANC 01</option>
+                <option>1º ANC 02</option>
+                <option>2º ANC 01</option>
+                <option>2º ANC 02</option>
+                <option>3º ANC 01</option>
+                <option>1º IPI 01</option>
+                <option>1º IPI 02</option>
+                <option>2º IPI 01</option>
+                <option>2º IPI 02</option>
+                <option>3º IPI 01</option>
+                <option>3º IPI 02</option>
+                <option>2º MSI</option>
+                <option>3º MSI</option>
+                <option>1º RDC</option>
+                <option>2º MCN</option>
+                <option>3º ESP</option>
+            </select>
+
+            <label for="cadSenha">Senha (mínimo 6 caracteres)</label>
+            <input type="password" id="cadSenha" minlength="6" required>
+
+            <button type="submit" class="btn-roxo">Criar minha conta</button>
+            <button type="button" class="btn-mini" id="btnVoltarLogin">Voltar</button>
+        </form>
+    </div>
+</section>
+
+    <section id="tela-painel" class="tela" hidden>
+        <h2 class="titulo-secao" id="tituloPainel">Meu painel</h2>
+        <p class="texto-apoio" id="msgBoasVindas"></p>
+
+        <div id="areaAluno" hidden>
+            <div class="cards-3">
+                <div class="card">
+                    <div>
+                        <h3>🍽️ Cardápio</h3>
+                        <p>Veja as informações da alimentação escolar.</p>
+                    </div>
+                    <button type="button" class="btn-roxo" data-filtro="Cardápio">Abrir</button>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>🕒 Horários da minha turma</h3>
+                        <p>Consulte a grade oficial da sua turma.</p>
+                    </div>
+                    <button type="button" class="btn-roxo" data-ir="horarios">Abrir</button>
+                </div>
+                <div class="card">
+                    <div>
+                        <h3>📝 Trabalhos e provas</h3>
+                        <p>Não perca suas atividades.</p>
+                    </div>
+                    <button type="button" class="btn-roxo" data-filtro="Trabalho">Abrir</button>
+                </div>
+            </div>
+            <h3 class="subtitulo-secao">Informações recentes para sua turma</h3>
+            <div id="gridResumoAluno" class="cards-2"></div>
+        </div>
+
+        <div id="areaProfessor" hidden>
+            <div class="card">
+                <h3>Publicar informação no mural</h3>
+                <form id="formPublicar" class="formulario">
+                    <label for="pubCategoria">Categoria</label>
+                    <select id="pubCategoria">
+                        <option>Cardápio</option>
+                        <option>Horário</option>
+                        <option>Trabalho</option>
+                        <option>Provas</option>
+                        <option>Eventos</option>
+                        <option>Avisos</option>
+                    </select>
+
+                    <label for="pubTurma">Turma destinatária</label>
+                    <select id="pubTurma">
+                        <option value="Todas">Todas as turmas</option>
+                        <option>1º ANC 01</option>
+                        <option>1º ANC 02</option>
+                        <option>2º ANC 01</option>
+                        <option>2º ANC 02</option>
+                        <option>3º ANC 01</option>
+                        <option>1º IPI 01</option>
+                        <option>1º IPI 02</option>
+                        <option>2º IPI 01</option>
+                        <option>2º IPI 02</option>
+                        <option>3º IPI 01</option>
+                        <option>3º IPI 02</option>
+                        <option>2º MSI</option>
+                        <option>3º MSI</option>
+                        <option>1º RDC</option>
+                        <option>2º MCN</option>
+                        <option>3º ESP</option>
+                    </select>
+
+                    <label for="pubTitulo">Título</label>
+                    <input type="text" id="pubTitulo" required>
+
+                    <label for="pubTexto">Descrição</label>
+                    <textarea id="pubTexto" rows="4" required></textarea>
+
+                    <label for="pubData">Data de entrega (opcional)</label>
+                    <input type="date" id="pubData">
+
+                    <button type="submit" class="btn-roxo">Publicar</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="areaDiretor" hidden>
+            <div class="cards-3">
+                <div class="card centro">
+                    <h3>Usuários</h3>
+                    <p class="destaque-numero" id="numUsuarios">0</p>
+                </div>
+                <div class="card centro">
+                    <h3>Problemas</h3>
+                    <p class="destaque-numero" id="numProblemas">0</p>
+                </div>
+                <div class="card centro">
+                    <h3>Denúncias</h3>
+                    <p class="destaque-numero" id="numDenuncias">0</p>
+                </div>
+            </div>
+
+            <div class="card espaco-baixo">
+                <h3>Cadastrar professor</h3>
+                <form id="formProfessor" class="formulario">
+                    <label for="profNome">Nome completo</label>
+                    <input type="text" id="profNome" required>
+                    <label for="profEmail">E-mail</label>
+                    <input type="email" id="profEmail" required>
+                    <label for="profSenha">Senha</label>
+                    <input type="password" id="profSenha" minlength="6" required>
+                    <button type="submit" class="btn-roxo">Cadastrar professor</button>
+                </form>
+            </div>
+
+            <div class="card espaco-baixo">
+                <h3>Gerenciar usuários</h3>
+                <div id="listaUsuarios"></div>
+            </div>
+
+            <div class="card">
+                <h3>Denúncias recebidas</h3>
+                <div id="listaDenuncias" class="cards-2"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tela-mural" class="tela" hidden>
+        <h2 class="titulo-secao">Mural escolar</h2>
+        <div class="filtros" id="barraFiltros">
+            <button type="button" class="chip ativo" data-cat="">Tudo</button>
+            <button type="button" class="chip" data-cat="Cardápio">Cardápio</button>
+            <button type="button" class="chip" data-cat="Horário">Horários</button>
+            <button type="button" class="chip" data-cat="Trabalho">Trabalhos</button>
+            <button type="button" class="chip" data-cat="Provas">Provas</button>
+            <button type="button" class="chip" data-cat="Eventos">Eventos</button>
+            <button type="button" class="chip" data-cat="Avisos">Avisos</button>
+        </div>
+        <div id="gridMural" class="cards-3"></div>
+    </section>
+
+    <section id="tela-assistente" class="tela" hidden>
+        <h2 class="titulo-secao">Assistente do CEEMTI</h2>
         <div class="card">
-            <h3>Publicar informação para os alunos</h3>
-            <form onsubmit="publicarMural(event)">
-                <label for="muralCategoria">Categoria</label>
-                <select id="muralCategoria">
-                    <option>Cardápio</option>
-                    <option>Horário</option>
-                    <option>Trabalho</option>
-                    <option>Provas</option>
-                    <option>Eventos</option>
-                    <option>Avisos</option>
-                </select>
-
-                <label for="muralTurma">Turma destinatária</label>
-                <select id="muralTurma">
-                    <option value="Todas">Todas as turmas</option>
-                    <option>1º ANC 01</option>
-                    <option>1º ANC 02</option>
-                    <option>2º ANC 01</option>
-                    <option>2º ANC 02</option>
-                    <option>3º ANC 01</option>
-                    <option>1º IPI 01</option>
-                    <option>1º IPI 02</option>
-                    <option>2º IPI 01</option>
-                    <option>2º IPI 02</option>
-                    <option>3º IPI 01</option>
-                    <option>3º IPI 02</option>
-                    <option>2º MSI</option>
-                    <option>3º MSI</option>
-                    <option>1º RDC</option>
-                    <option>2º MCN</option>
-                    <option>3º ESP</option>
-                </select>
-
-                <label for="muralTitulo">Título</label>
-                <input type="text" id="muralTitulo" required>
-
-                <label for="muralTexto">Descrição</label>
-                <textarea id="muralTexto" rows="4" required></textarea>
-
-                <label for="muralData">Data de entrega (opcional)</label>
-                <input type="date" id="muralData">
-
-                <button type="submit" class="btn">Publicar</button>
+            <p class="texto-apoio">Faça perguntas sobre cardápio, horários, trabalhos, provas e avisos publicados no portal.</p>
+            <div class="chat-box" id="chatResposta">
+                <p><b>Assistente:</b> Olá! Como posso ajudar?</p>
+            </div>
+            <form id="formChat" class="formulario-linha">
+                <input type="text" id="inputPergunta" placeholder="Digite sua pergunta..." required>
+                <button type="submit" class="btn-roxo">Enviar</button>
             </form>
         </div>
-    </div>
+    </section>
 
-    <div id="painelDiretor" hidden>
-        <div class="grid-3">
-            <div class="card centro">
-                <h3>Usuários</h3>
-                <p class="numero" id="totalUsuarios">0</p>
-            </div>
-            <div class="card centro">
-                <h3>Problemas</h3>
-                <p class="numero" id="totalProblemas">0</p>
-            </div>
-            <div class="card centro">
-                <h3>Denúncias</h3>
-                <p class="numero" id="totalDenuncias">0</p>
-            </div>
+    <section id="tela-problemas" class="tela" hidden>
+        <h2 class="titulo-secao">Comunicar um problema</h2>
+        <div class="card espaco-baixo" id="blocoAvisoProblema">
+            <p class="texto-apoio">Entre na sua conta para registrar um problema na escola.</p>
+            <button type="button" class="btn-roxo" data-ir="entrar">Entrar</button>
         </div>
 
-        <div class="card">
-            <h3>Cadastrar professor</h3>
-            <form onsubmit="criarProfessor(event)">
-                <label for="profNome">Nome completo</label>
-                <input type="text" id="profNome" required>
-                <label for="profEmail">E-mail</label>
-                <input type="email" id="profEmail" required>
-                <label for="profSenha">Senha</label>
-                <input type="password" id="profSenha" minlength="6" required>
-                <button type="submit" class="btn">Cadastrar professor</button>
+        <div class="card espaco-baixo" id="blocoFormProblema" hidden>
+            <form id="formProblema" class="formulario">
+                <label for="probCategoria">Categoria</label>
+                <select id="probCategoria">
+                    <option>Infraestrutura</option>
+                    <option>Equipamentos</option>
+                    <option>Limpeza</option>
+                    <option>Tecnologia</option>
+                    <option>Outro</option>
+                </select>
+                <label for="probLocal">Local</label>
+                <input type="text" id="probLocal" required>
+                <label for="probDescricao">Descrição</label>
+                <textarea id="probDescricao" rows="3" required></textarea>
+                <button type="submit" class="btn-roxo">Enviar solicitação</button>
             </form>
         </div>
 
-        <div class="card">
-            <h3>Gerenciar usuários</h3>
-            <div id="listaUsuarios"></div>
+        <h3 class="subtitulo-secao">Solicitações</h3>
+        <div id="gridProblemas" class="cards-3"></div>
+    </section>
+
+    <section id="tela-denuncias" class="tela" hidden>
+        <h2 class="titulo-secao">Canal de denúncias</h2>
+        <div class="aviso-seguranca">
+            <b>Importante:</b> se alguém estiver em perigo imediato, procure um adulto de confiança ou a equipe responsável da escola.
         </div>
 
-        <div class="card">
-            <h3>Denúncias recebidas</h3>
-            <div id="listaDenuncias"></div>
+        <div class="card" id="blocoAvisoDenuncia">
+            <p class="texto-apoio">Entre na sua conta para acessar o formulário de denúncias.</p>
+            <button type="button" class="btn-roxo" data-ir="entrar">Entrar</button>
         </div>
-    </div>
-</section>
 
-<section id="mural" class="aba" hidden>
-    <h2>Mural escolar</h2>
-    <div class="tags" id="filtrosMural">
-        <button type="button" class="tag ativa" data-categoria="" onclick="filtrarMural('')">Tudo</button>
-        <button type="button" class="tag" data-categoria="Cardápio" onclick="filtrarMural('Cardápio')">Cardápio</button>
-        <button type="button" class="tag" data-categoria="Horário" onclick="filtrarMural('Horário')">Horários</button>
-        <button type="button" class="tag" data-categoria="Trabalho" onclick="filtrarMural('Trabalho')">Trabalhos</button>
-        <button type="button" class="tag" data-categoria="Provas" onclick="filtrarMural('Provas')">Provas</button>
-        <button type="button" class="tag" data-categoria="Eventos" onclick="filtrarMural('Eventos')">Eventos</button>
-        <button type="button" class="tag" data-categoria="Avisos" onclick="filtrarMural('Avisos')">Avisos</button>
-    </div>
-    <div id="listaMural" class="grid-3"></div>
-</section>
-
-<section id="assistente" class="aba" hidden>
-    <h2>Assistente do CEEMTI</h2>
-    <div class="card">
-        <p>Faça perguntas sobre as informações publicadas no portal.</p>
-        <div class="caixa-chat" id="respostaChat">
-            <p><b>Assistente:</b> Olá! Como posso ajudar?</p>
+        <div class="card" id="blocoFormDenuncia" hidden>
+            <form id="formDenuncia" class="formulario">
+                <label for="denTipo">Tipo de situação</label>
+                <select id="denTipo">
+                    <option>Bullying</option>
+                    <option>Assédio</option>
+                    <option>Violência ou ameaça</option>
+                    <option>Dano ao patrimônio</option>
+                    <option>Outro</option>
+                </select>
+                <label for="denLocal">Local (opcional)</label>
+                <input type="text" id="denLocal">
+                <label for="denDescricao">Descrição</label>
+                <textarea id="denDescricao" rows="3" required></textarea>
+                <label for="denAnonima">Identificação</label>
+                <select id="denAnonima">
+                    <option value="sim">Anônima</option>
+                    <option value="nao">Identificada</option>
+                </select>
+                <button type="submit" class="btn-roxo">Enviar denúncia</button>
+            </form>
         </div>
-        <form onsubmit="enviarPergunta(event)">
-            <input type="text" id="campoPergunta" placeholder="Digite sua pergunta..." required>
-            <button type="submit" class="btn">Enviar</button>
-        </form>
-    </div>
-</section>
-
-<section id="problemas" class="aba" hidden>
-    <h2>Comunicar um problema</h2>
-    <div class="card" id="avisoProblema">
-        <p>Entre na sua conta para registrar um problema.</p>
-        <button type="button" class="btn" onclick="abrirAba('acesso')">Entrar</button>
-    </div>
-
-    <div class="card" id="formProblema" hidden>
-        <form onsubmit="registrarProblema(event)">
-            <label for="probCategoria">Categoria</label>
-            <select id="probCategoria">
-                <option>Infraestrutura</option>
-                <option>Equipamentos</option>
-                <option>Limpeza</option>
-                <option>Tecnologia</option>
-                <option>Outro</option>
-            </select>
-            <label for="probLocal">Local</label>
-            <input type="text" id="probLocal" required>
-            <label for="probDescricao">Descrição</label>
-            <textarea id="probDescricao" rows="3" required></textarea>
-            <button type="submit" class="btn">Enviar solicitação</button>
-        </form>
-    </div>
-    <h3>Solicitações</h3>
-    <div id="listaProblemas" class="grid-3"></div>
-</section>
-
-<section id="denuncias" class="aba" hidden>
-    <h2>Canal de denúncias</h2>
-    <div class="alerta">
-        <b>Importante:</b> se alguém estiver em perigo imediato, procure um adulto de confiança ou a equipe responsável da escola.
-    </div>
-
-    <div class="card" id="avisoDenuncia">
-        <p>Entre na sua conta para acessar o formulário.</p>
-        <button type="button" class="btn" onclick="abrirAba('acesso')">Entrar</button>
-    </div>
-
-    <div class="card" id="formDenuncia" hidden>
-        <form onsubmit="enviarDenuncia(event)">
-            <label for="denTipo">Tipo de situação</label>
-            <select id="denTipo">
-                <option>Bullying</option>
-                <option>Assédio</option>
-                <option>Violência ou ameaça</option>
-                <option>Dano ao patrimônio</option>
-                <option>Outro</option>
-            </select>
-            <label for="denLocal">Local (opcional)</label>
-            <input type="text" id="denLocal">
-            <label for="denDescricao">Descrição</label>
-            <textarea id="denDescricao" rows="3" required></textarea>
-            <label for="denAnonima">Identificação</label>
-            <select id="denAnonima">
-                <option value="sim">Anônima</option>
-                <option value="nao">Identificada</option>
-            </select>
-            <button type="submit" class="btn">Enviar denúncia</button>
-        </form>
-    </div>
-</section>
+    </section>
 
 </main>
 
@@ -344,658 +423,6 @@
     <p>Participantes: Nicolas, Raicony e Miguel</p>
 </footer>
 
-<script>
-"use strict";
-
-function ler(chave) {
-    try {
-        const dados = JSON.parse(localStorage.getItem(chave) || "[]");
-        return Array.isArray(dados) ? dados : [];
-    } catch {
-        return [];
-    }
-}
-
-let usuarios = ler("ceemti_usuarios");
-let mural = ler("ceemti_mural");
-let problemas = ler("ceemti_problemas");
-let denuncias = ler("ceemti_denuncias");
-
-let usuarioAtual = null;
-let filtroMuralAtual = "";
-
-try {
-    usuarioAtual = JSON.parse(localStorage.getItem("ceemti_logado") || "null");
-} catch {
-    usuarioAtual = null;
-}
-
-const diretor = {
-    tipo: "diretor",
-    nome: "Direção CEEMTI",
-    usuario: "diretor@ceemti.com",
-    senha: "CEEMTI2026!",
-    turma: ""
-};
-
-if (!usuarios.some(u => u.usuario === diretor.usuario)) {
-    usuarios.push(diretor);
-}
-
-function salvar() {
-    try {
-        localStorage.setItem("ceemti_usuarios", JSON.stringify(usuarios));
-        localStorage.setItem("ceemti_mural", JSON.stringify(mural));
-        localStorage.setItem("ceemti_problemas", JSON.stringify(problemas));
-        localStorage.setItem("ceemti_denuncias", JSON.stringify(denuncias));
-        localStorage.setItem("ceemti_logado", JSON.stringify(usuarioAtual));
-        return true;
-    } catch (erro) {
-        console.error(erro);
-        alert("Erro ao salvar os dados.");
-        return false;
-    }
-}
-
-function escapar(valor) {
-    const mapa = {
-        "&": "&",
-        "<": "<",
-        ">": ">",
-        '"': """,
-        "'": "'"
-    };
-    return String(valor ?? "").replace(/[&<>"']/g, c => mapa[c]);
-}
-
-function formatarData(dataIso) {
-    if (!dataIso) return "";
-    const partes = dataIso.split("-");
-    if (partes.length !== 3) return dataIso;
-    return `${partes[2]}/${partes[1]}/${partes[0]}`;
-}
-
-function permitido(...tipos) {
-    return Boolean(usuarioAtual && tipos.includes(usuarioAtual.tipo));
-}
-
-function abrirAba(id, manterFiltro = false) {
-    if (id === "mural" && !manterFiltro) {
-        filtroMuralAtual = "";
-    }
-
-    document.querySelectorAll(".aba").forEach(aba => {
-        aba.hidden = true;
-    });
-
-    const aba = document.getElementById(id);
-
-    if (!aba) {
-        console.error("Aba não encontrada:", id);
-        return;
-    }
-
-    aba.hidden = false;
-
-    document.querySelectorAll(".nav-link").forEach(botao => {
-        botao.classList.toggle("ativo", botao.dataset.aba === id);
-    });
-
-    atualizarTela();
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-}
-
-function criarConta(evento) {
-    evento.preventDefault();
-
-    const nome = document.getElementById("cadNome").value.trim();
-    const email = document.getElementById("cadUsuario").value.trim().toLowerCase();
-    const turma = document.getElementById("cadTurma").value;
-    const senha = document.getElementById("cadSenha").value;
-
-    if (!nome || !email || !turma || !senha) {
-        alert("Preencha todos os campos.");
-        return;
-    }
-
-    if (usuarios.some(u => u.usuario.toLowerCase() === email)) {
-        alert("Este e-mail já está cadastrado.");
-        return;
-    }
-
-    if (senha.length < 6) {
-        alert("A senha precisa ter pelo menos 6 caracteres.");
-        return;
-    }
-
-    const novoUsuario = {
-        tipo: "aluno",
-        nome,
-        usuario: email,
-        turma,
-        senha
-    };
-
-    usuarios.push(novoUsuario);
-    usuarioAtual = novoUsuario;
-
-    if (!salvar()) return;
-
-    evento.target.reset();
-    alert("Conta criada com sucesso!");
-    abrirAba("painel");
-}
-
-function fazerLogin(evento) {
-    evento.preventDefault();
-
-    const email = document.getElementById("loginUsuario").value.trim().toLowerCase();
-    const senha = document.getElementById("loginSenha").value;
-
-    const conta = usuarios.find(u =>
-        u.usuario.toLowerCase() === email && u.senha === senha
-    );
-
-    if (!conta) {
-        alert("E-mail ou senha incorretos.");
-        return;
-    }
-
-    usuarioAtual = conta;
-
-    if (!salvar()) return;
-
-    evento.target.reset();
-    abrirAba("painel");
-}
-
-function sair() {
-    usuarioAtual = null;
-    salvar();
-    abrirAba("inicio");
-}
-
-function criarProfessor(evento) {
-    evento.preventDefault();
-
-    if (!permitido("diretor")) {
-        alert("Acesso não autorizado.");
-        return;
-    }
-
-    const nome = document.getElementById("profNome").value.trim();
-    const email = document.getElementById("profEmail").value.trim().toLowerCase();
-    const senha = document.getElementById("profSenha").value;
-
-    if (!nome || !email || !senha) {
-        alert("Preencha todos os campos.");
-        return;
-    }
-
-    if (usuarios.some(u => u.usuario.toLowerCase() === email)) {
-        alert("Este e-mail já está cadastrado.");
-        return;
-    }
-
-    if (senha.length < 6) {
-        alert("Senha muito curta.");
-        return;
-    }
-
-    usuarios.push({
-        tipo: "professor",
-        nome,
-        usuario: email,
-        senha,
-        turma: ""
-    });
-
-    if (!salvar()) return;
-
-    evento.target.reset();
-    atualizarTela();
-    alert("Professor cadastrado com sucesso!");
-}
-
-function excluirUsuario(email) {
-    if (!permitido("diretor")) {
-        alert("Acesso não autorizado.");
-        return;
-    }
-
-    if (email === diretor.usuario) {
-        alert("A conta principal da direção não pode ser removida.");
-        return;
-    }
-
-    usuarios = usuarios.filter(u => u.usuario !== email);
-    salvar();
-    atualizarTela();
-}
-
-function publicarMural(evento) {
-    evento.preventDefault();
-
-    if (!permitido("professor", "diretor")) {
-        alert("Você não tem permissão para publicar.");
-        return;
-    }
-
-    const categoria = document.getElementById("muralCategoria").value;
-    const turma = document.getElementById("muralTurma").value;
-    const titulo = document.getElementById("muralTitulo").value.trim();
-    const texto = document.getElementById("muralTexto").value.trim();
-    const dataEntrega = document.getElementById("muralData").value;
-
-    if (!categoria || !turma || !titulo || !texto) {
-        alert("Preencha os campos obrigatórios.");
-        return;
-    }
-
-    mural.unshift({
-        id: Date.now(),
-        categoria,
-        turma,
-        titulo,
-        texto,
-        dataEntrega,
-        autor: usuarioAtual.nome,
-        emailAutor: usuarioAtual.usuario,
-        data: new Date().toLocaleDateString("pt-BR")
-    });
-
-    if (!salvar()) return;
-
-    evento.target.reset();
-    atualizarTela();
-    alert("Publicação realizada com sucesso!");
-}
-
-function excluirPublicacao(id) {
-    const item = mural.find(m => m.id === id);
-    if (!item || !usuarioAtual) return;
-
-    const podeExcluir =
-        usuarioAtual.tipo === "diretor" ||
-        item.emailAutor === usuarioAtual.usuario ||
-        item.autor === usuarioAtual.nome;
-
-    if (!podeExcluir) {
-        alert("Você não tem permissão para excluir esta publicação.");
-        return;
-    }
-
-    mural = mural.filter(m => m.id !== id);
-    salvar();
-    atualizarTela();
-}
-
-function filtrarMural(categoria) {
-    filtroMuralAtual = categoria;
-    abrirAba("mural", true);
-}
-
-function registrarProblema(evento) {
-    evento.preventDefault();
-
-    if (!usuarioAtual) {
-        alert("Faça login para continuar.");
-        return;
-    }
-
-    const categoria = document.getElementById("probCategoria").value;
-    const local = document.getElementById("probLocal").value.trim();
-    const descricao = document.getElementById("probDescricao").value.trim();
-
-    if (!categoria || !local || !descricao) {
-        alert("Preencha todos os campos.");
-        return;
-    }
-
-    problemas.unshift({
-        id: Date.now(),
-        categoria,
-        local,
-        descricao,
-        autor: usuarioAtual.nome,
-        emailAutor: usuarioAtual.usuario,
-        status: "Registrado"
-    });
-
-    if (!salvar()) return;
-
-    evento.target.reset();
-    atualizarTela();
-    alert("Solicitação enviada com sucesso!");
-}
-
-function mudarStatus(id, status) {
-    if (!permitido("diretor")) {
-        alert("Acesso não autorizado.");
-        return;
-    }
-
-    const statusPermitidos = ["Registrado", "Em andamento", "Resolvido"];
-    if (!statusPermitidos.includes(status)) return;
-
-    const item = problemas.find(p => p.id === id);
-    if (!item) return;
-
-    item.status = status;
-    salvar();
-    atualizarTela();
-}
-
-function enviarDenuncia(evento) {
-    evento.preventDefault();
-
-    if (!usuarioAtual) {
-        alert("Faça login para continuar.");
-        return;
-    }
-
-    const tipo = document.getElementById("denTipo").value;
-    const local = document.getElementById("denLocal").value.trim() || "Não informado";
-    const descricao = document.getElementById("denDescricao").value.trim();
-    const anonima = document.getElementById("denAnonima").value === "sim";
-
-    if (!tipo || !descricao) {
-        alert("Preencha os campos obrigatórios.");
-        return;
-    }
-
-    denuncias.unshift({
-        id: Date.now(),
-        tipo,
-        local,
-        descricao,
-        autor: anonima ? "Anônimo" : usuarioAtual.nome
-    });
-
-    if (!salvar()) return;
-
-    evento.target.reset();
-    atualizarTela();
-    alert("Denúncia registrada com sucesso!");
-}
-
-function excluirDenuncia(id) {
-    if (!permitido("diretor")) {
-        alert("Acesso não autorizado.");
-        return;
-    }
-
-    denuncias = denuncias.filter(d => d.id !== id);
-    salvar();
-    atualizarTela();
-}
-
-function enviarPergunta(evento) {
-    evento.preventDefault();
-
-    const pergunta = document.getElementById("campoPergunta").value.trim();
-    if (!pergunta) return;
-
-    buscarResposta(pergunta);
-}
-
-function buscarResposta(pergunta) {
-    const palavras = pergunta.toLowerCase()
-        .split(/\s+/)
-        .filter(p => p.length > 2);
-
-    const resultados = mural.filter(item => {
-        const turmaValida =
-            !usuarioAtual ||
-            usuarioAtual.tipo !== "aluno" ||
-            item.turma === "Todas" ||
-            item.turma === usuarioAtual.turma;
-
-        const texto = `${item.categoria} ${item.titulo} ${item.texto}`.toLowerCase();
-
-        return turmaValida && palavras.some(p => texto.includes(p));
-    });
-
-    const caixa = document.getElementById("respostaChat");
-    if (!caixa) return;
-
-    if (!resultados.length) {
-        caixa.innerHTML = `
-            <p>
-                <b>Assistente:</b>
-                Não encontrei uma publicação correspondente.
-                Consulte o Mural ou pergunte à equipe escolar.
-            </p>
-        `;
-    } else {
-        caixa.innerHTML =
-            "<p><b>Assistente:</b> Encontrei estas informações:</p>" +
-            resultados.slice(0, 5).map(item => `
-                <div class="card">
-                    <b>${escapar(item.categoria)} - ${escapar(item.titulo)}</b>
-                    <p>${escapar(item.texto)}</p>
-                    <small>Turma: ${escapar(item.turma)}</small>
-                </div>
-            `).join("");
-    }
-
-    document.getElementById("campoPergunta").value = "";
-}
-
-function atualizarTela() {
-    const logado = Boolean(usuarioAtual);
-    const tipo = logado ? usuarioAtual.tipo : "";
-
-    function obter(id) {
-        return document.getElementById(id);
-    }
-
-    function ocultar(id, valor) {
-        const el = obter(id);
-        if (el) el.hidden = valor;
-    }
-
-    function texto(id, valor) {
-        const el = obter(id);
-        if (el) el.textContent = valor;
-    }
-
-    function html(id, valor) {
-        const el = obter(id);
-        if (el) el.innerHTML = valor;
-    }
-
-    ocultar("barraUsuario", !logado);
-    ocultar("linkAcesso", logado);
-    ocultar("linkPainel", !logado);
-
-    const btnBanner = obter("btnBanner");
-    if (btnBanner) {
-        btnBanner.textContent = logado ? "Ir para meu painel" : "Acessar minha conta";
-        btnBanner.onclick = () => abrirAba(logado ? "painel" : "acesso");
-    }
-
-    const btnVidaEscolar = obter("btnVidaEscolar");
-    if (btnVidaEscolar) {
-        btnVidaEscolar.onclick = () => abrirAba(logado ? "painel" : "acesso");
-    }
-
-    if (logado) {
-        const nomes = {
-            aluno: "Aluno",
-            professor: "Professor",
-            diretor: "Direção"
-        };
-
-        const detalheTurma = tipo === "aluno" && usuarioAtual.turma
-            ? ` (${usuarioAtual.turma})`
-            : "";
-
-        texto("textoUsuario", `${usuarioAtual.nome} | ${nomes[tipo] || tipo}${detalheTurma}`);
-    }
-
-    ocultar("painelAluno", tipo !== "aluno");
-    ocultar("painelProfessor", tipo !== "professor" && tipo !== "diretor");
-    ocultar("painelDiretor", tipo !== "diretor");
-
-    texto(
-        "tituloPainel",
-        tipo === "diretor"
-            ? "Painel da direção"
-            : tipo === "professor"
-                ? "Painel do professor"
-                : "Painel do aluno"
-    );
-
-    texto(
-        "boasVindas",
-        logado ? `Olá, ${usuarioAtual.nome}! Bem-vindo ao seu espaço escolar.` : ""
-    );
-
-    ocultar("formProblema", !logado);
-    ocultar("avisoProblema", logado);
-
-    ocultar("formDenuncia", !logado);
-    ocultar("avisoDenuncia", logado);
-
-    document.querySelectorAll("#filtrosMural .tag").forEach(tag => {
-        tag.classList.toggle("ativa", tag.dataset.categoria === filtroMuralAtual);
-    });
-
-    const publicacoesVisiveis = mural.filter(item =>
-        !usuarioAtual ||
-        usuarioAtual.tipo !== "aluno" ||
-        item.turma === "Todas" ||
-        item.turma === usuarioAtual.turma
-    );
-
-    const publicacoesFiltradas = publicacoesVisiveis.filter(item =>
-        !filtroMuralAtual || item.categoria === filtroMuralAtual
-    );
-
-    html(
-        "listaMural",
-        publicacoesFiltradas.length
-            ? publicacoesFiltradas.map(item => {
-                const podeExcluir = logado && (
-                    tipo === "diretor" ||
-                    item.emailAutor === usuarioAtual.usuario ||
-                    item.autor === usuarioAtual.nome
-                );
-
-                return `
-                    <div class="card card-flex">
-                        <div>
-                            <span class="selo">${escapar(item.categoria)}</span>
-                            <h3>${escapar(item.titulo)}</h3>
-                            <p>${escapar(item.texto)}</p>
-                            <p><small>Turma: ${escapar(item.turma || "Todas")}</small></p>
-                            ${item.dataEntrega ? `<p><b>Entrega:</b> ${escapar(formatarData(item.dataEntrega))}</p>` : ""}
-                        </div>
-                        <div>
-                            <small>Publicado por ${escapar(item.autor)} • ${escapar(item.data)}</small>
-                            ${podeExcluir ? `<br><button type="button" class="btn btn-pequeno btn-perigo" onclick="excluirPublicacao(${Number(item.id)})">Excluir</button>` : ""}
-                        </div>
-                    </div>
-                `;
-            }).join("")
-            : "<div class='card'>Nenhuma publicação encontrada.</div>"
-    );
-
-    html(
-        "ultimasPublicacoes",
-        publicacoesVisiveis.slice(0, 3).map(item => `
-            <div class="card">
-                <span class="selo">${escapar(item.categoria)}</span>
-                <h3>${escapar(item.titulo)}</h3>
-                <p>${escapar(item.texto)}</p>
-            </div>
-        `).join("") || "<div class='card'>Ainda não há publicações.</div>"
-    );
-
-    if (tipo === "aluno") {
-        html(
-            "resumoAluno",
-            publicacoesVisiveis.slice(0, 6).map(item => `
-                <div class="card">
-                    <b>${escapar(item.categoria)}: ${escapar(item.titulo)}</b>
-                    <p>${escapar(item.texto)}</p>
-                </div>
-            `).join("") || "<div class='card'>Nenhuma novidade para sua turma.</div>"
-        );
-    }
-
-    const meusProblemas = tipo === "diretor"
-        ? problemas
-        : problemas.filter(p => logado && p.emailAutor === usuarioAtual.usuario);
-
-    html(
-        "listaProblemas",
-        meusProblemas.map(item => `
-            <div class="card card-flex">
-                <div>
-                    <h3>${escapar(item.categoria)} - ${escapar(item.local)}</h3>
-                    <p>${escapar(item.descricao)}</p>
-                    <p><b>Situação:</b> ${escapar(item.status)}</p>
-                </div>
-                ${tipo === "diretor" ? `
-                    <div>
-                        <button type="button" class="btn btn-pequeno" onclick="mudarStatus(${Number(item.id)}, 'Em andamento')">Em andamento</button>
-                        <button type="button" class="btn btn-pequeno" onclick="mudarStatus(${Number(item.id)}, 'Resolvido')">Resolvido</button>
-                    </div>
-                ` : ""}
-            </div>
-        `).join("") || "<div class='card'>Nenhuma solicitação disponível.</div>"
-    );
-
-    if (tipo === "diretor") {
-        texto("totalUsuarios", usuarios.length);
-        texto("totalProblemas", problemas.length);
-        texto("totalDenuncias", denuncias.length);
-
-        html(
-            "listaUsuarios",
-            usuarios.map(u => `
-                <div class="linha-item">
-                    <span>
-                        <b>${escapar(u.nome)}</b> — ${escapar(u.tipo)}${u.turma ? ` (${escapar(u.turma)})` : ""} — ${escapar(u.usuario)}
-                    </span>
-                    ${u.usuario !== diretor.usuario ? `
-                        <button type="button" class="btn btn-pequeno btn-perigo" onclick="excluirUsuario('${escapar(u.usuario)}')">Remover</button>
-                    ` : ""}
-                </div>
-            `).join("")
-        );
-
-        html(
-            "listaDenuncias",
-            denuncias.map(d => `
-                <div class="card">
-                    <h3>${escapar(d.tipo)}</h3>
-                    <p><b>Local:</b> ${escapar(d.local)}</p>
-                    <p>${escapar(d.descricao)}</p>
-                    <p><b>Identificação:</b> ${escapar(d.autor)}</p>
-                    <button type="button" class="btn btn-pequeno btn-perigo" onclick="excluirDenuncia(${Number(d.id)})">Excluir registro</button>
-                </div>
-            `).join("") || "<p>Nenhuma denúncia registrada.</p>"
-        );
-    }
-}
-
-function iniciarSistema() {
-    salvar();
-    abrirAba("inicio");
-}
-
-if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", iniciarSistema);
-} else {
-    iniciarSistema();
-}
-</script>
+<script src="script.js"></script>
 </body>
 </html>
